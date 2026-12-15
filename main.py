@@ -6,7 +6,7 @@ line and an error checklist, inside the 1000-character gate.
 
 ENTRY = """THE ONE-CELL MAILING-LIST CLEANER (Excel 365)
 Paste in C2; messy sign-up emails in A2:A100000:
-=IFERROR(SORT(UNIQUE(LOWER(TRIM(SUBSTITUTE(FILTER(A2:A100000,A2:A100000<>""),CHAR(160)," "))))),"No emails yet")
+=IFERROR(SORT(UNIQUE(LOWER(TRIM(SUBSTITUTE(FILTER(A2:A100000,TRIM(SUBSTITUTE(A2:A100000,CHAR(160)," "))<>""),CHAR(160)," "))))),"No emails yet")
 Example
 A2:A6: " Ana@X.com ", ana@x.com, BOB@x.com, (blank), ana@x.com
 C2 spills: ana@x.com, bob@x.com
