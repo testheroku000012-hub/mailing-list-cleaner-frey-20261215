@@ -1,21 +1,21 @@
-"""Write the missing-invoice formula guide to /output/entry.txt.
+"""Write the mailing-list cleaner formula guide to /output/entry.txt.
 
 One reusable Excel 365 formula, a tiny worked example, a when-to-use
 line and an error checklist, inside the 1000-character gate.
 """
 
-ENTRY = """THE MISSING-INVOICE FINDER (Excel 365)
-Paste in C2; invoice numbers in column A:
-=IFERROR(LET(s,SEQUENCE(MAX(A:A)-MIN(A:A)+1,1,MIN(A:A)),FILTER(s,ISNA(MATCH(s,A:A,0)))),"No gaps — sequence complete")
+ENTRY = """THE ONE-CELL MAILING-LIST CLEANER (Excel 365)
+Paste in C2; messy sign-up emails in A2:A100000:
+=IFERROR(SORT(UNIQUE(LOWER(TRIM(SUBSTITUTE(FILTER(A2:A100000,A2:A100000<>""),CHAR(160)," "))))),"No emails yet")
 Example
-A2:A6: 101, 102, 104, 104, 107
-C2 spills: 103, 105, 106
-Use it at month-end: instead of eyeballing 10,000 invoice, receipt or ticket numbers for gaps, get only the missing ones — the audit list in seconds.
+A2:A6: " Ana@X.com ", ana@x.com, BOB@x.com, (blank), ana@x.com
+C2 spills: ana@x.com, bob@x.com
+Use it before a mail merge: a 5,000-row sign-up export becomes one clean, sorted, de-duplicated list — nobody gets emailed twice.
 Error checklist
-• Text numbers lie: "104" stored as text is ignored by MAX, MIN and MATCH, so 104 reports missing. Convert the column to numbers first.
-• IDs aren't numbers: INV-104 or 00104 won't work — leading zeros collapse. Plain whole numbers only.
-• One stray huge value (a date pasted into A) makes SEQUENCE enormous and the spill fails. Sanity-check MAX(A:A) first.
-• #SPILL! means cells below C2 aren't empty. Blanks and duplicates in A are harmless."""
+• Invisible spaces: web pastes carry non-breaking spaces TRIM can't remove; SUBSTITUTE(...,CHAR(160)," ") in the formula already kills them.
+• Plus-addresses stay distinct: ana+news@x.com and ana@x.com both survive — delete plus-tags first if they count as one person.
+• Typos survive too: ana@gmial.com won't merge with ana@gmail.com; sorting parks near-twins side by side to spot.
+• #SPILL! means cells below C2 aren't empty. Commas stuck to addresses from a CSV paste must be stripped first."""
 
 
 import os
