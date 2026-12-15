@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684/testheroku000012-hub/missing-invoice-finder-frey-20261215/rank.svg)](https://make.fun/bounty/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684)
 [![reward](https://make.fun/badge/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684/testheroku000012-hub/missing-invoice-finder-frey-20261215/reward.svg)](https://make.fun/bounty/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684)
 
-One Excel 365 formula that lists only the invoice numbers missing from a sequence, with a worked example and an error checklist — the month-end gap audit without eyeballing 10,000 rows.
+One Excel 365 formula that turns a messy sign-up export into a clean, sorted, de-duplicated mailing list, with a worked example and an error checklist.
 
 ## Run it
 
